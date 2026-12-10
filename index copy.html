@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoQuest | Save Our Planet</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f8ef;
+    color: #243b2b;
+}
+
+header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.logo {
+    color: #25834b;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #344b3b;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #dff3df, #f5f9e9);
+}
+
+.hero h1 {
+    font-size: 43px;
+    color: #207443;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #526657;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+button {
+    background: #27834b;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #155d32;
+    transform: translateY(-2px);
+}
+
+section {
+    padding: 45px 8%;
+    text-align: center;
+}
+
+h2 {
+    color: #207443;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.card .emoji {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #267546;
+}
+
+#game, #results {
+    display: none;
+}
+
+.game-box {
+    background: white;
+    max-width: 650px;
+    margin: auto;
+    padding: 35px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+#question {
+    margin: 20px 0;
+    color: #263e2e;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.options button {
+    min-width: 135px;
+}
+
+#feedback {
+    font-weight: bold;
+    margin: 15px;
+    min-height: 24px;
+}
+
+#score {
+    margin: 15px;
+    font-weight: bold;
+}
+
+.progress {
+    background: #e4eee4;
+    height: 9px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+#progressBar {
+    background: #39a65e;
+    height: 100%;
+    width: 0%;
+    transition: 0.3s;
+}
+
+footer {
+    background: #174d30;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero {
+        padding: 55px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">♻️ EcoQuest</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#learn">Learn</a>
+        <a href="#game">Play</a>
+    </nav>
+</header>
+
+<div id="home">
+
+<div id="userWelcome" style="text-align:center; padding:25px;">
+    <h2>🌍 Welcome to EcoQuest!</h2>
+    <p>Enter your name to start your green journey.</p>
+
+    <input
+        type="text"
+        id="userName"
+        placeholder="Enter your name"
+        style="padding:12px; width:230px; border:1px solid #aaa; border-radius:8px;"
+    >
+
+    <br><br>
+
+    <button onclick="saveUserName()">
+        Continue 🌱
+    </button>
+
+    <h3 id="welcomeMessage"></h3>
+    
+
+</div>
+
+    <div class="hero" id="homeSection">
+        <h1>Small Steps, Greener Future 🌍</h1>
+        <p>
+            Learn how to separate waste, recycle better
+            and protect our beautiful planet.
+        </p>
+        <button onclick="startGame()">Start Learning ♻️</button>
+    </div>
+
+    <section id="learn">
+        <h2>Know Your Waste Categories</h2>
+
+        <div class="cards">
+            <div class="card">
+                <div class="emoji">🍃</div>
+                <h3>Wet Waste</h3>
+                <p>Food scraps, fruit peels and vegetable waste.</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📦</div>
+                <h3>Dry Waste</h3>
+                <p>Paper, cardboard, plastic and clean glass.</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🔋</div>
+                <h3>Hazardous Waste</h3>
+                <p>Batteries, bulbs and certain chemical waste.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section id="game">
+    <div class="game-box">
+        <h2>♻️ Recycling Challenge</h2>
+
+        <p id="questionNumber"></p>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <h3 id="question"></h3>
+        <p>Choose the correct waste category:</p>
+
+        <div class="options">
+            <button onclick="checkAnswer('Wet')">🍃 Wet Waste</button>
+            <button onclick="checkAnswer('Dry')">📦 Dry Waste</button>
+            <button onclick="checkAnswer('Hazardous')">🔋 Hazardous</button>
+        </div>
+
+        <p id="feedback"></p>
+        <p id="score">Score: 0</p>
+
+        <button id="nextBtn" onclick="nextQuestion()" disabled>
+            Next Question →
+        </button>
+    </div>
+</section>
+
+<section id="results">
+    <div class="game-box">
+        <h2>🎉 Challenge Completed!</h2>
+        <h1 id="finalScore"></h1>
+        <p id="message"></p>
+        <hr>
+
+<h2>🏆 EcoQuest Leaderboard</h2>
+
+<div id="leaderboard">
+    <p>Leaderboard will appear here.</p>
+</div>
+<hr>
+
+<h2 style="color:#228B22; text-align:center; font-size:26px;">
+    👤 My Dashboard
+</h2>
+
+<div id="dashboard" style="background:#f0fff4; border:2px solid #2e8b57; border-radius:15px; padding:20px; margin:15px auto; max-width:600px; text-align:center;"></div>
+<p id="playerName" style="font-size:20px; font-weight:bold; color:#176b3a; padding:10px;"></p>
+  
+    <p id="highestScore" style="font-size:20px; font-weight:bold; color:#d4a017; padding:10px;"></p>
+   <p id="totalGames" style="font-size:18px; font-weight:bold; color:#228B22; padding:10px;"></p>
+
+    <h3>📜 My Score History</h3>
+<div id="scoreHistory" style="background:white; border-radius:10px; padding:15px; margin-top:10px; color:#176b3a; font-weight:bold;"></div>
+</div>
+
+        <br>
+        <button onclick="startGame()">Play Again</button>
+        <button onclick="goHome()">Home</button>
+    </div>
+</section>
+
+<footer>
+    <p>♻️ EcoQuest | Play Smart. Recycle Right. Save Earth.</p>
+    <p>Learn Today, Protect Tomorrow 🌱</p>
+</footer>
+
+<script>
+
+const questions = [
+    {item:"Banana Peel 🍌", answer:"Wet"},
+    {item:"Plastic Bottle 🧴", answer:"Dry"},
+    {item:"Used Battery 🔋", answer:"Hazardous"},
+    {item:"Vegetable Waste 🥬", answer:"Wet"},
+    {item:"Newspaper 📰", answer:"Dry"},
+    {item:"Cardboard Box 📦", answer:"Dry"},
+    {item:"Eggshell 🥚", answer:"Wet"},
+    {item:"Expired Medicine 💊", answer:"Hazardous"},
+    {item:"Food Leftovers 🍚", answer:"Wet"},
+    {item:"Used Light Bulb 💡", answer:"Hazardous"}
+];
+
+let index = 0;
+let points = 0;
+let answered = false;
+
+function startGame() {
+    index = 0;
+    points = 0;
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    document.getElementById("results").style.display = "none";
+
+    showQuestion();
+
+    document.getElementById("game").scrollIntoView();
+}
+
+function showQuestion() {
+    answered = false;
+
+    document.getElementById("questionNumber").innerText =
+        "Question " + (index + 1) + " of " + questions.length;
+
+    document.getElementById("question").innerText =
+        "Where should we put: " + questions[index].item;
+
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("score").innerText = "Score: " + points;
+
+    document.getElementById("nextBtn").disabled = true;
+
+    document.getElementById("progressBar").style.width =
+        (index / questions.length * 100) + "%";
+}
+
+function checkAnswer(choice) {
+    if (answered) return;
+
+    answered = true;
+
+    if (choice === questions[index].answer) {
+        points++;
+        document.getElementById("feedback").innerText =
+            "Correct Answer! 🎉";
+        document.getElementById("feedback").style.color = "green";
+    } else {
+        document.getElementById("feedback").innerText =
+            "Not quite! Correct answer: " + questions[index].answer;
+        document.getElementById("feedback").style.color = "red";
+    }
+
+    document.getElementById("score").innerText = "Score: " + points;
+
+    document.getElementById("nextBtn").disabled = false;
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    index++;
+
+    if (index < questions.length) {
+        showQuestion();
+    } else {
+        showResults();
+    }
+}
+
+function showResults() {
+    document.getElementById("game").style.display = "none";
+    document.getElementById("results").style.display = "block";
+
+    document.getElementById("finalScore").innerText =
+        points + " / " + questions.length;
+        saveScore(localStorage.getItem("ecoQuestUser") || "Guest", points);
+
+    let percentage = points / questions.length * 100;
+
+    let message = percentage >= 80
+        ? "Excellent! You are an Eco Champion! 🌟"
+        : percentage >= 50
+        ? "Good Job! Keep learning and recycling! 🌱"
+      : "Keep practicing! Every small step matters! 💚";
+    document.getElementById("message").innerText = message;
+    showLeaderboard();
+    showDashboard();
+
+    document.getElementById("results").scrollIntoView();
+}
+
+function goHome() {
+    document.getElementById("results").style.display = "none";
+    document.getElementById("home").style.display = "block";
+    document.getElementById("home").scrollIntoView();
+}
+function saveUserName() {
+    alert("Continue button is working!");
+    const input = document.getElementById("userName");
+    const message = document.getElementById("welcomeMessage");
+    const name = input.value.trim();
+
+    if (name === "") {
+        alert("Please enter your name!");
+        return;
+    }
+
+    message.innerText = "Welcome, " + name + "! Ready to Save the Planet? 🌍";
+    message.style.display = "block";
+
+    localStorage.setItem("ecoQuestUser", name);
+}
+
+// EcoQuest Leaderboard Data
+let leaderboard = JSON.parse(localStorage.getItem("ecoLeaderboard")) || [];
+
+function saveScore(name, score) {
+    leaderboard.push({
+        name: name,
+        score: score,
+        date: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem("ecoLeaderboard", JSON.stringify(leaderboard));
+}
+    
+function showLeaderboard() {
+    let bestScores = {};
+
+    leaderboard.forEach(player => {
+        let key = player.name.trim().toLowerCase();
+
+        if (!bestScores[key] || player.score > bestScores[key].score) {
+            bestScores[key] = player;
+        }
+    });
+
+    let sortedPlayers = Object.values(bestScores).sort(
+        (a, b) => b.score - a.score
+    );
+
+    let html = "";
+
+    if (sortedPlayers.length === 0) {
+        html = "<p>No scores yet!</p>";
+    } else {
+        sortedPlayers.slice(0, 3).forEach((player, index) => {
+            let medal = ["🥇", "🥈", "🥉"][index];
+
+            html += `
+                <p>${medal} ${player.name} - ${player.score} / 10</p>
+            `;
+        });
+    }
+
+    document.getElementById("leaderboard").innerHTML = html;
+}
+function showDashboard() {
+    let name = localStorage.getItem("ecoQuestUser") || "Guest";
+
+    let myScores = leaderboard.filter(
+        player => player.name === name
+    );
+
+    let highest = myScores.length > 0
+        ? Math.max(...myScores.map(player => player.score))
+        : 0;
+
+    document.getElementById("playerName").innerText =
+        "👤 Player Name: " + name;
+
+    document.getElementById("highestScore").innerText =
+        "🏆 Highest Score: " + highest + " / 10";
+
+    document.getElementById("totalGames").innerText =
+        "🎮 Total Games Played: " + myScores.length;
+
+    let history = "";
+
+    myScores.forEach(player => {
+        history += `<p>Score: ${player.score} / 10 | Date: ${player.date}</p>`;
+    });
+
+    document.getElementById("scoreHistory").innerHTML =
+        history || "<p>No score history yet!</p>";
+}
+</script>

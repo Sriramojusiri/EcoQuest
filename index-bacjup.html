@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EcoQuest Game</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #e8f5e9;
+            padding: 30px;
+        }
+        h1 { color: green; }
+        .game {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #gameArea { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="game">
+    <div id="welcome">
+        <h1>♻️ Welcome to EcoQuest!</h1>
+        <h2>Play, Learn and Save the Planet</h2>
+        <p>Learn how to separate waste!</p>
+        <button onclick="startGame()">Start Game</button>
+    </div>
+
+    <div id="gameArea">
+        <h1>♻️ Recycling Game</h1>
+        <h2 id="question"></h2>
+        <p>Choose the correct waste bin:</p>
+        <button onclick="checkAnswer('Wet')">Wet Waste</button>
+        <button onclick="checkAnswer('Dry')">Dry Waste</button>
+        <button onclick="checkAnswer('Hazardous')">Hazardous Waste</button>
+        <h3 id="result"></h3>
+        <p id="score">Score: 0</p>
+        <button onclick="nextQuestion()">Next</button>
+    </div>
+</div>
+
+<script>
+let questions = [
+    {item: "Banana Peel 🍌", answer: "Wet"},
+    {item: "Plastic Bottle 🧴", answer: "Dry"},
+    {item: "Used Battery 🔋", answer: "Hazardous"},
+    {item: "Vegetable Waste 🥬", answer: "Wet"},
+    {item: "Newspaper 📰", answer: "Dry"}
+];
+
+let index = 0;
+let points = 0;
+let answered = false;
+
+function startGame() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("gameArea").style.display = "block";
+    showQuestion();
+}
+
+function showQuestion() {
+    document.getElementById("question").innerText =
+        "Where should we put: " + questions[index].item;
+    document.getElementById("result").innerText = "";
+    answered = false;
+}
+
+function checkAnswer(choice) {
+    if (answered) return;
+    answered = true;
+
+    if (choice === questions[index].answer) {
+        points++;
+        document.getElementById("result").innerText = "Correct! 🎉";
+    } else {
+        document.getElementById("result").innerText =
+            "Wrong! Correct answer: " + questions[index].answer;
+    }
+
+    document.getElementById("score").innerText = "Score: " + points;
+}
+
+function nextQuestion() {
+    if (!answered) {
+        alert("Please choose an answer first!");
+        return;
+    }
+
+    index++;
+
+    if (index < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("gameArea").innerHTML =
+            "<h1>🎉 Game Completed!</h1>" +
+            "<h2>Your Score: " + points + "/5</h2>" +
+            "<p>Thank you for saving our planet! 🌍</p>" +
+            "<button onclick='location.reload()'>Play Again</button>";
+    }
+}
+</script>
+
+</body>
+</html>
